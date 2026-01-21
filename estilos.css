@@ -1,0 +1,379 @@
+/* ESTILOS VISUALES - COLORES CÁLIDOS Y AMIGABLES */
+:root {
+    --fondo-calido: #fef7e0; /* Beige claro cálido */
+    --acento-calido: #d2691e; /* Chocolate marrón cálido */
+    --coral: #ff8c61; /* Mantiene el coral */
+    --blanco: #ffffff;
+    --gris-claro: #f5f5dc; /* Beige */
+}
+
+.web-licuados {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--fondo-calido);
+    color: #333;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* MENÚ DE FRUTAS */
+.menu-frutas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    background: var(--blanco);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.menu-frutas ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    /* Mobile-first: Por defecto, los elementos estarán en una columna */
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu-frutas a {
+    text-decoration: none;
+    padding: 8px 15px;
+    background: var(--gris-claro);
+    border: 1px solid var(--acento-calido);
+    border-radius: 20px;
+    color: var(--acento-calido);
+    font-weight: bold;
+    transition: 0.3s;
+    display: block; /* Asegura que el padding y tamaño se apliquen bien */
+}
+
+.menu-frutas a:hover {
+    background: var(--acento-calido);
+    color: white;
+}
+
+/* ESPACIOS DE PUBLICIDAD */
+.espacio-publicidad {
+    background: #ebebeb;
+    border: 2px dashed #bbb;
+    color: #888;
+    text-align: center;
+    padding: 20px;
+    margin: 15px 0;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+/* TARJETA DE RECETA */
+.receta-preview {
+    background: var(--blanco);
+    padding: 25px;
+    border-radius: 15px;
+    /* Usamos la variable --tag-color definida en el HTML, con un color por defecto */
+    border-left: 6px solid var(--tag-color, var(--coral));
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    /* Flexbox para alinear el botón al final */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receta-preview:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+}
+
+/* Estilo para la etiqueta de la receta */
+.tag-receta {
+    color: var(--tag-color, var(--coral));
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Empuja el botón hacia abajo */
+.receta-preview p {
+    flex-grow: 1;
+}
+
+.btn-ver-mas {
+    background-color: var(--coral);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* CUADRÍCULA DE RECETAS (Mobile-first: una columna por defecto) */
+.recetas-grid {
+    display: grid;
+    gap: 20px; /* Espacio entre las tarjetas */
+}
+
+/* SECCIÓN DE PERSONALIZACIÓN */
+.personalizar {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.personalizar h2 {
+    color: var(--verde-fuerte);
+    margin-bottom: 15px;
+}
+
+.frutas-seleccion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.frutas-seleccion label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: var(--verde-fondo);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.frutas-seleccion input[type="checkbox"] {
+    margin: 0;
+}
+
+.personalizar label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--verde-fuerte);
+}
+
+.personalizar select {
+    padding: 8px;
+    border: 1px solid var(--verde-fuerte);
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.btn-generar {
+    background-color: var(--coral);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-generar:hover {
+    background-color: var(--verde-fuerte);
+}
+
+#receta-generada {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--verde-fondo);
+    border-radius: 10px;
+    border-left: 6px solid var(--coral);
+}
+
+#receta-generada h3 {
+    color: var(--verde-fuerte);
+    margin-bottom: 10px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background: var(--blanco);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.close {
+    color: var(--verde-fuerte);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: var(--coral);
+}
+
+.modal-content h2 {
+    color: var(--verde-fuerte);
+    margin-bottom: 10px;
+}
+
+.modal-content h3 {
+    color: var(--verde-fuerte);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-content ul, .modal-content ol {
+    margin-left: 20px;
+}
+
+/* SECCIÓN DE GATOS */
+.info-gatos {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.info-gatos h2 {
+    color: var(--acento-calido);
+    margin-bottom: 15px;
+}
+
+.gatos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gato-card {
+    background: var(--gris-claro);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gato-card:hover {
+    transform: translateY(-5px);
+}
+
+.gato-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.gato-card h3 {
+    color: var(--acento-calido);
+    margin-bottom: 10px;
+}
+
+.full-info {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.gato-card.expanded .full-info {
+    max-height: 500px;
+}
+
+.gato-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* SECCIÓN GENERAL */
+.info-general {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.info-general h2, .info-general h3 {
+    color: var(--acento-calido);
+}
+
+.info-general ul {
+    margin-left: 20px;
+}
+
+/* MODAL PARA GATOS */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background: var(--blanco);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.close {
+    color: var(--acento-calido);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: var(--coral);
+}
+
+.modal-content h2 {
+    color: var(--acento-calido);
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    margin-bottom: 10px;
+}
+
+/* DISEÑO RESPONSIVO */
+/* Cuando la pantalla sea de 600px o más, aplicamos el diseño de escritorio */
+@media (min-width: 600px) {
+    .menu-frutas ul {
+        /* Volvemos a la fila para pantallas más grandes */
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .recetas-grid {
+        /* Cuadrícula responsiva: crea tantas columnas de 300px como quepan */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}

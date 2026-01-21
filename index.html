@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Gatos - Mundo Felino</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:#fff; color:#222; }
+        .hero {
+            padding: 4rem 1rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .rainbow {
+            position: absolute; inset:0; z-index:0; filter:blur(16px); opacity:0.9;
+            background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+            background-size: 400% 400%; animation: rainbowMove 8s linear infinite;
+            transform: skewY(-6deg) scale(1.2);
+        }
+        @keyframes rainbowMove { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+        .hero .container { position:relative; z-index:1; max-width:1000px; margin:0 auto; }
+        .hero h1 { font-family: 'Caveat', cursive; font-size:4rem; margin:0.2rem 0; line-height:1; text-shadow:0 4px 18px rgba(0,0,0,0.25); }
+        .hero p.lead { font-size:1.2rem; margin:0.6rem 0 1.2rem; }
+        .cta { display:inline-block; background:rgba(255,255,255,0.15); color:white; padding:0.6rem 1rem; border-radius:999px; backdrop-filter: blur(4px); text-decoration:none; font-weight:600; }
+
+        /* Letter dance */
+        #mainTitle { display:inline-block; }
+        #mainTitle .letter { display:inline-block; transition: transform 220ms cubic-bezier(.2,.8,.2,1); transform-origin:50% 80%; }
+        #mainTitle .letter.beat { transform: translateY(-10px) rotate(-6deg) scale(1.06); }
+        #musicToggle { background:rgba(255,255,255,0.9); border:0; padding:0.45rem 0.6rem; border-radius:8px; cursor:pointer; }
+
+        .gatos-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+        .gato-card { background:#fff; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); overflow:hidden; cursor:pointer; }
+        .gato-card img { width:100%; height:160px; object-fit:cover; display:block; }
+
+        /* Modal */
+        .modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); z-index:9999; opacity:0; pointer-events:none; transition:opacity 200ms ease; }
+        .modal.open { opacity:1; pointer-events:auto; }
+        .modal .inner { background:white; padding:1rem; border-radius:10px; max-width:90%; max-height:90%; overflow:auto; }
+        .modal img { width:100%; height:auto; display:block; border-radius:8px; }
+        .modal .close { display:inline-block; margin-top:0.6rem; background:#222; color:#fff; padding:0.4rem 0.6rem; border-radius:6px; text-decoration:none; }
+    </style>
+</head>
+<body>
+
+<main class="web-licuados">
+    <header class="hero">
+        <div class="rainbow" aria-hidden="true"></div>
+        <div class="container">
+            <h1 id="mainTitle">🌈 Mundo Felino — Tipos de Gatos y Sus Historias</h1>
+            <button id="musicToggle" aria-pressed="false" title="Reproducir música" style="margin-left:0.6rem; vertical-align:middle;">▶️ Música</button>
+            <p class="lead">Explora razas reales, sus personalidades y fotos auténticas. Encuentra el gato que encaja con tu vida.</p>
+            <a class="cta" href="#info-general">Ver información general</a>
+        </div>
+    </header>
+    <section style="padding:1.5rem; max-width:1000px; margin:0 auto;">
+        <h2 style="font-family:'Caveat',cursive; font-size:2rem; margin:0.6rem 0;">Tipos de Gatos: Conoce las Diferentes Razas 🐱</h2>
+        <p>Los gatos son compañeros maravillosos con una gran variedad de razas, cada una con características únicas. Desde tiempos antiguos, los gatos han sido venerados y domesticados, ofreciendo compañía, control de plagas y una personalidad independiente que los hace ideales para muchos estilos de vida. En esta página, exploramos algunos de los tipos de gatos más populares, sus cualidades físicas y temperamentales, y para qué situaciones o entornos son más adecuados. Descubre cómo elegir el gato perfecto para tu hogar y aprende sobre su cuidado básico para asegurar una vida feliz y saludable.</p>
+    </section>
+
+    <aside class="espacio-publicidad">
+        <strong>ESPACIO PUBLICITARIO SUPERIOR</strong><br>
+        (Ideal para Banners de Productos para Gatos)
+    </aside>
+
+    <aside class="espacio-publicidad">
+        <strong>PUBLICIDAD PATROCINADA</strong><br>
+        (Anuncios de Alimentos Premium para Mascotas)
+    </aside>
+
+    <section class="info-general">
+        <h2>Información General sobre Gatos</h2>
+        <h3>Orígenes de los Gatos Domésticos</h3>
+        <p>Los gatos domésticos (Felis catus) descienden del gato salvaje africano (Felis silvestris lybica), domesticado hace aproximadamente 9,000 años en el Medio Oriente. Fueron venerados en el antiguo Egipto y se extendieron por el mundo a través del comercio y la navegación.</p>
+        
+        <h3>Lugares Comunes donde se Encuentran Gatos</h3>
+        <ul>
+            <li><strong>Hogares domésticos:</strong> La mayoría de los gatos viven como mascotas en casas, apartamentos o granjas, proporcionando compañía y control de plagas.</li>
+            <li><strong>Calles y ciudades:</strong> Gatos callejeros o ferales (asilvestrados) se encuentran en áreas urbanas, a menudo en colonias gestionadas por protectoras.</li>
+            <li><strong>Áreas rurales:</strong> En granjas y campos, los gatos ayudan a controlar roedores y viven semiindependientes.</li>
+            <li><strong>Refugios y protectoras:</strong> Lugares donde se cuidan gatos abandonados o en adopción.</li>
+            <li><strong>Zoológicos y santuarios:</strong> Para especies salvajes relacionadas o gatos exóticos.</li>
+        </ul>
+        
+        <h3>Cuidado Básico</h3>
+        <p>Los gatos requieren una alimentación balanceada, agua fresca, ejercicio diario, visitas veterinarias regulares y un entorno enriquecido con juguetes y rascadores para mantener su salud física y mental.</p>
+        
+        <h3>Beneficios de Tener un Gato</h3>
+        <p>Los gatos ofrecen numerosos beneficios para la salud y el bienestar humano. Ayudan a reducir el estrés mediante el ronroneo terapéutico, proporcionan compañía sin ser demandantes, y pueden mejorar la salud cardiovascular al fomentar la actividad física en sus dueños. Además, son excelentes para el control natural de plagas en hogares y granjas.</p>
+        
+        <h3>Comportamiento y Personalidad de los Gatos</h3>
+        <p>Los gatos son animales curiosos, independientes y territoriales. Desarrollan rutinas diarias y prefieren ambientes predecibles. Son criaturas nocturnas por naturaleza, pero se adaptan a los horarios humanos. La comunicación felina incluye ronroneos, maullidos, posturas corporales y el movimiento de la cola, cada uno con significados específicos.</p>
+        
+        <h3>Salud y Problemas Comunes</h3>
+        <p>Con cuidado adecuado, los gatos pueden vivir entre 12 y 18 años. Problemas comunes incluyen enfermedades del tracto urinario, obesidad, problemas dentales y parasitosis. Las visitas veterinarias anuales, vacunación regular y desparasitación son esenciales para prevenir enfermedades.</p>
+    </section>
+
+    <section class="info-gatos">
+        <h2>Razas de Gatos</h2>
+        <div class="gatos-grid">
+            <div class="gato-card" data-gato="siames" data-breed="siamese,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?siamese,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Siamés">
+                <h3>🐱 Gato Siamés</h3>
+                <div class="full-info">
+                    <p><strong>Origen:</strong> Tailandia (antiguamente Siam).</p>
+                    <p><strong>Cualidades:</strong> Pelo corto y brillante de color crema con puntos oscuros, ojos azules intensos, cuerpo esbelto y musculoso. Son muy vocales, inteligentes y cariñosos.</p>
+                    <p><strong>Para qué sirven:</strong> Ideales como compañeros activos en hogares, excelentes para familias con niños debido a su naturaleza juguetona y social. Requieren estimulación mental.</p>
+                    <p><strong>Creencias populares:</strong> Se cree que los siameses son guardianes del hogar y conectados con la energía de sus dueños.</p>
+                    <p><strong>Esperanza de vida:</strong> 12–20 años con cuidados adecuados.</p>
+                    <p><strong>Datos curiosos:</strong> Son famosos por su “voz” distintiva y por disfrutar interactuar con agua en ocasiones.</p>
+                </div>
+            </div>
+            <div class="gato-card" data-gato="persa" data-breed="persian,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?persian,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Persa">
+                <h3>🐱 Gato Persa</h3>                <div class="full-info">
+                    <p><strong>Origen:</strong> Irán (antigua Persia).</p>
+                    <p><strong>Cualidades:</strong> Pelo largo y sedoso, cara plana con nariz corta, ojos grandes y expresivos. Son tranquilos, relajados y de temperamento dulce.</p>
+                    <p><strong>Para qué sirven:</strong> Perfectos para hogares tranquilos y espacios reducidos, requieren cepillado diario para mantener su pelaje. Ideales para personas que buscan un compañero calmado y afectuoso.</p>
+                    <p><strong>Creencias populares:</strong> Asociados a la nobleza y el lujo por su pelaje y porte sereno.</p>
+                    <p><strong>Esperanza de vida:</strong> 10–17 años según cuidados y genética.</p>
+                    <p><strong>Datos curiosos:</strong> Necesitan aseo frecuente y muchos disfrutan de una rutina tranquila y mimada.</p>
+                </div>            </div>
+            <div class="gato-card" data-gato="maine-coon" data-breed="maine coon,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?maine+coon,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Maine Coon">
+                <h3>🐱 Maine Coon</h3>                <div class="full-info">
+                    <p><strong>Origen:</strong> Estado de Maine, Estados Unidos.</p>
+                    <p><strong>Cualidades:</strong> Grandes y musculosos, pelo largo y espeso con collar, orejas con mechones, cola larga como de zorro. Son inteligentes, amigables y adaptables.</p>
+                    <p><strong>Para qué sirven:</strong> Excelentes cazadores naturales, ideales para familias grandes o rurales. Se adaptan bien a la vida en exteriores e interiores, y son buenos con niños y otros animales.</p>
+                    <p><strong>Creencias populares:</strong> Considerados el "gigante gentil" del mundo felino por su tamaño y carácter dulce.</p>
+                    <p><strong>Esperanza de vida:</strong> 10–14 años, aunque algunos viven más con buenos cuidados.</p>
+                    <p><strong>Datos curiosos:</strong> Muchos disfrutan del agua y son excelentes trepadores y exploradores.</p>
+                </div>            </div>
+            <div class="gato-card" data-gato="bengali" data-breed="bengal,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?bengal,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Bengalí">
+                <h3>🐱 Gato Bengalí</h3>                <div class="full-info">
+                    <p><strong>Origen:</strong> Desarrollado en Estados Unidos, cruzando gatos domésticos con leopardos asiáticos.</p>
+                    <p><strong>Cualidades:</strong> Patrón de piel de leopardo, cuerpo atlético y musculoso, muy activos, curiosos y juguetones. Tienen una personalidad extrovertida.</p>
+                    <p><strong>Para qué sirven:</strong> Perfectos para dueños activos que pueden proporcionar ejercicio diario. Aman jugar y explorar, ideales para prevenir el aburrimiento y mantener la salud física y mental.</p>
+                    <p><strong>Creencias populares:</strong> Vinculados a la idea de tener una "mini-pantera" doméstica por su aspecto salvaje.</p>
+                    <p><strong>Esperanza de vida:</strong> 12–16 años con buena atención.</p>
+                    <p><strong>Datos curiosos:</strong> Muy inteligentes y a menudo aprenden trucos complejos y juegan en el agua.</p>
+                </div>            </div>
+            <div class="gato-card" data-gato="ragdoll" data-breed="ragdoll,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?ragdoll,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Ragdoll">
+                <h3>🐱 Gato Ragdoll</h3>                <div class="full-info">
+                    <p><strong>Origen:</strong> Desarrollado en Estados Unidos en la década de 1960.</p>
+                    <p><strong>Cualidades:</strong> Pelo semilargo y sedoso, ojos azules, muy dóciles y relajados. Se relajan completamente cuando los levantan, de ahí su nombre.</p>
+                    <p><strong>Para qué sirven:</strong> Ideales para familias con niños pequeños, son pacientes, cariñosos y tolerantes. Perfectos para terapia emocional y como compañeros tranquilos.</p>
+                    <p><strong>Creencias populares:</strong> Asociados a la sensación de calma y al confort terapéutico en hogares.</p>
+                    <p><strong>Esperanza de vida:</strong> 12–17 años con una buena alimentación y chequeos.</p>
+                    <p><strong>Datos curiosos:</strong> Se relajan completamente al ser cargados; de ahí su nombre, que significa "muñeco de trapo".</p>
+                </div>            </div>
+            <div class="gato-card" data-gato="british-shorthair" data-breed="british shorthair,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?british+shorthair,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Británico de Pelo Corto">
+                <h3>🐱 Gato Británico de Pelo Corto</h3>
+                <div class="full-info">
+                    <p><strong>Origen:</strong> Reino Unido.</p>
+                    <p><strong>Cualidades:</strong> Pelo corto y denso, cuerpo redondo y robusto, cara redonda con mejillas prominentes. Son independientes pero cariñosos, con un temperamento calmado.</p>
+                    <p><strong>Para qué sirven:</strong> Excelentes para apartamentos urbanos, requieren poco mantenimiento de pelaje. Ideales para dueños primerizos o aquellos con horarios ocupados.</p>
+                    <p><strong>Creencias populares:</strong> Vistos como gatos de casa clásicos y confiables, con porte aristocrático.</p>
+                    <p><strong>Esperanza de vida:</strong> 12–17 años aproximadamente.</p>
+                    <p><strong>Datos curiosos:</strong> Tienen una musculatura compacta y a menudo muestran afecto de forma sutil pero constante.</p>
+                </div>
+            </div>
+            <div class="gato-card" data-gato="abisinio" data-breed="abyssinian,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?abyssinian,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Abisinio">
+                <h3>🐱 Gato Abisinio</h3>
+                <div class="full-info">
+                    <p><strong>Origen:</strong> Etiopía (antigua Abisinia).</p>
+                    <p><strong>Cualidades:</strong> Pelo corto y ticked (con bandas de color), cuerpo esbelto y musculoso, muy activos, curiosos e inteligentes. Tienen una personalidad extrovertida y juguetona.</p>
+                    <p><strong>Para qué sirven:</strong> Perfectos para dueños que pasan mucho tiempo en casa y pueden interactuar. Aman la compañía humana y son ideales para entrenar trucos o juegos interactivos.</p>
+                    <p><strong>Creencias populares:</strong> A menudo considerados energéticos y juguetones, símbolo de vitalidad en el hogar.</p>
+                    <p><strong>Esperanza de vida:</strong> 9–15 años, dependiendo del cuidado.</p>
+                    <p><strong>Datos curiosos:</strong> Muy curiosos y ágiles; disfrutan trepar y explorar alturas.</p>
+                </div>
+            </div>
+            <div class="gato-card" data-gato="sphynx" data-breed="sphynx,cat">
+                <img loading="lazy" src="https://source.unsplash.com/300x200/?sphynx,cat" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=Imagen+no+disponible'" alt="Gato Sphynx">
+                <h3>🐱 Gato Sphynx</h3>                <div class="full-info">
+                    <p><strong>Origen:</strong> Desarrollado en Canadá en la década de 1960.</p>
+                    <p><strong>Cualidades:</strong> Sin pelo, piel arrugada y cálida al tacto, orejas grandes, muy cariñosos, extrovertidos y sociales. Requieren cuidado especial de la piel y protección del sol.</p>
+                    <p><strong>Para qué sirven:</strong> Ideales para personas alérgicas al pelo de gato, aman el calor humano y buscan compañía constante. Perfectos para hogares cálidos y para dueños que disfrutan del contacto físico.</p>
+                    <p><strong>Creencias populares:</strong> Frecuentemente vistos como gatos exóticos y únicos, a menudo asociados a dueños con gusto por lo inusual.</p>
+                    <p><strong>Esperanza de vida:</strong> 8–14 años en promedio con cuidados adecuados.</p>
+                    <p><strong>Datos curiosos:</strong> A pesar de no tener pelo, buscan el calor y son sorprendentemente afectuosos y sociables.</p>
+                </div>            </div>
+        </div>
+    </section>
+
+    <aside class="espacio-publicidad">
+        <strong>ESPACIO PUBLICITARIO</strong><br>
+        (Patrocinado por alimentos para gatos)
+    </aside>
+
+</main>
+
+<!-- Modal para ver imagen grande -->
+<div class="modal" id="modal" aria-hidden="true">
+    <div class="inner">
+        <h3 id="modalTitle"></h3>
+        <img id="modalImage" src="" alt="Imagen de gato grande">
+        <p id="modalCaption" style="margin-top:0.5rem; white-space:pre-wrap;"></p>
+        <a href="#" class="close" id="modalClose">Cerrar</a>
+    </div>
+</div>
+
+<script>
+// Title letter wrapping and soft rhythmic audio (WebAudio)
+(function(){
+    const title = document.getElementById('mainTitle');
+    if (title){
+        const raw = title.textContent;
+        title.innerHTML = '';
+        for (let i=0;i<raw.length;i++){
+            const ch = raw[i];
+            const span = document.createElement('span');
+            span.className = 'letter';
+            span.textContent = ch;
+            title.appendChild(span);
+        }
+    }
+
+    // Audio synth
+    let audioCtx = null;
+    let beatInterval = null;
+    const bpm = 78;
+    const beatMs = 60000 / bpm;
+
+    function startAudio(){
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const master = audioCtx.createGain(); master.gain.value = 0.14; master.connect(audioCtx.destination);
+
+        // Soft pad (two oscillators with slow fade-in)
+        const padGain = audioCtx.createGain(); padGain.gain.value = 0.0; padGain.connect(master);
+        const o1 = audioCtx.createOscillator(); o1.type='sine'; o1.frequency.value=110;
+        const o2 = audioCtx.createOscillator(); o2.type='sine'; o2.frequency.value=138.59;
+        o1.connect(padGain); o2.connect(padGain);
+        o1.start(); o2.start();
+        padGain.gain.linearRampToValueAtTime(0.07, audioCtx.currentTime + 2);
+
+        function triggerThump(){
+            const o = audioCtx.createOscillator(); o.type='sine'; o.frequency.value = 60;
+            const g = audioCtx.createGain(); g.gain.value = 0.0001;
+            o.connect(g); g.connect(master);
+            const now = audioCtx.currentTime;
+            g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            o.start(now);
+            o.stop(now + 0.35);
+        }
+
+        beatInterval = setInterval(()=>{
+            // animate letters in a wave
+            const letters = title ? title.querySelectorAll('.letter') : [];
+            letters.forEach((el, idx) => {
+                setTimeout(()=>{ el.classList.add('beat'); setTimeout(()=>el.classList.remove('beat'), 240); }, idx*35);
+            });
+            triggerThump();
+        }, beatMs);
+
+        // store references for stop
+        audioCtx._padGain = padGain;
+        audioCtx._osc1 = o1;
+        audioCtx._osc2 = o2;
+    }
+
+    function stopAudio(){
+        if (!audioCtx) return;
+        clearInterval(beatInterval); beatInterval = null;
+        try{ audioCtx.close(); }catch(e){}
+        audioCtx = null;
+    }
+
+    const toggle = document.getElementById('musicToggle');
+    if (toggle){
+        toggle.addEventListener('click', function(){
+            if (!audioCtx){
+                startAudio();
+                toggle.textContent = '⏸️ Pausar música';
+                toggle.setAttribute('aria-pressed','true');
+            } else {
+                stopAudio();
+                toggle.textContent = '▶️ Música';
+                toggle.setAttribute('aria-pressed','false');
+            }
+        });
+    }
+})();
+
+// Modal logic (unchanged)
+const modal = document.getElementById('modal');
+const modalImage = document.getElementById('modalImage');
+const modalTitle = document.getElementById('modalTitle');
+const modalCaption = document.getElementById('modalCaption');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(imgSrc, title, caption) {
+    modalImage.src = imgSrc;
+    modalTitle.textContent = title;
+    modalCaption.textContent = caption || '';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+}
+
+function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    modalImage.src = '';
+}
+
+modalClose.addEventListener('click', (e) => { e.preventDefault(); closeModal(); });
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+document.querySelectorAll('.gato-card').forEach(card => {
+    card.addEventListener('click', function() {
+        const breed = card.dataset.breed || card.dataset.gato || '';
+        const q = encodeURIComponent(breed).replace(/%2C/g, ',').replace(/%20/g, '+');
+        const largeSrc = `https://source.unsplash.com/800x600/?${q}`;
+        const title = card.querySelector('h3') ? card.querySelector('h3').innerText : '';
+        const info = card.querySelector('.full-info') ? card.querySelector('.full-info').innerText : '';
+        openModal(largeSrc, title, info);
+    });
+});
+</script>
+
+</body>
+</html>
